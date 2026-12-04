@@ -631,6 +631,10 @@ ol {
   color: rgba(251, 247, 240, 0.75);
 }
 
+.contact :focus-visible {
+  outline-color: var(--bg);
+}
+
 .contact-inner {
   display: grid;
   justify-items: center;
