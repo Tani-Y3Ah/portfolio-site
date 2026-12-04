@@ -4,5 +4,6 @@ out
 .env*
 .vercel
 .superpowers
+assets
 *.tsbuildinfo
 next-env.d.ts

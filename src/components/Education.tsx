@@ -22,15 +22,16 @@ export function Education() {
 
           <div className="certificate card">
             <h3>{certificate.name}</h3>
+            <p className="certificate-title">{certificate.title}</p>
             {certificate.image ? (
               <img
                 src={certificate.image}
-                alt={`${certificate.name} certificate`}
+                alt={`${certificate.name}: ${certificate.title}`}
               />
             ) : (
               <div className="certificate-placeholder">
                 <span>Certificate</span>
-                <p className="muted">Issuer and date to be added.</p>
+                <p className="muted">Certificate image coming soon.</p>
               </div>
             )}
             {(certificate.issuer || certificate.date) && (

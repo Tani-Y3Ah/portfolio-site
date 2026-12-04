@@ -18,6 +18,12 @@ export const metadata: Metadata = {
   title: "Tanya Fontanilla — Full-Stack Developer",
   description:
     "Full-stack developer from Samal Island building useful web apps with Next.js, TypeScript, and Supabase.",
+  openGraph: {
+    title: "Tanya Fontanilla — Full-Stack Developer",
+    description:
+      "Full-stack developer from Samal Island building useful web apps with Next.js, TypeScript, and Supabase.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -25,7 +31,12 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

@@ -57,9 +57,11 @@ export const profile = {
     },
   ],
   certificate: {
-    image: "",
-    name: "Certificate",
-    issuer: "",
-    date: "",
+    image: "/certificate.jpg",
+    name: "Certificate of Participation",
+    title:
+      "From Idea to Deployment: Industry Trends in Modern Application Development",
+    issuer: "Assumption College of Davao",
+    date: "March 5, 2026",
   },
 } as const;
