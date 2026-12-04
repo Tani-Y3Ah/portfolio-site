@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+.env*
+.vercel
+.superpowers
+*.tsbuildinfo
+next-env.d.ts
