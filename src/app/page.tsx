@@ -1,5 +1,6 @@
 import { About } from "@/components/About";
 import { Education } from "@/components/Education";
+import { GitHubActivity } from "@/components/GitHubActivity";
 import { Hero } from "@/components/Hero";
 import { Journey } from "@/components/Journey";
 import { Nav } from "@/components/Nav";
@@ -17,6 +18,7 @@ export default function Home() {
         <Projects />
         <Journey />
         <Education />
+        <GitHubActivity />
       </main>
     </>
   );
