@@ -588,6 +588,54 @@ ol {
   }
 }
 
+/* Contact */
+.contact {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.contact .eyebrow {
+  color: #f0a58f;
+}
+
+.contact .lede {
+  color: rgba(251, 247, 240, 0.75);
+}
+
+.contact-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.contact-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.contact-links a {
+  color: var(--bg);
+  text-underline-offset: 4px;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
 /* Motion */
 @media (prefers-reduced-motion: reduce) {
   *,

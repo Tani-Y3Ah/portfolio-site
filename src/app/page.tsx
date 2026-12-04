@@ -1,5 +1,7 @@
 import { About } from "@/components/About";
+import { Contact } from "@/components/Contact";
 import { Education } from "@/components/Education";
+import { Footer } from "@/components/Footer";
 import { GitHubActivity } from "@/components/GitHubActivity";
 import { Hero } from "@/components/Hero";
 import { Journey } from "@/components/Journey";
@@ -19,7 +21,9 @@ export default function Home() {
         <Journey />
         <Education />
         <GitHubActivity />
+        <Contact />
       </main>
+      <Footer />
     </>
   );
 }
