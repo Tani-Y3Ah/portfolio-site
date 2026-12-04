@@ -3,7 +3,7 @@
 One-page portfolio for Tanya A. Fontanilla, full-stack developer from the
 Island Garden City of Samal, Philippines.
 
-Live: _add the Vercel URL here after deploy._
+Live: https://portfolio-one-phi-riimjjyc3g.vercel.app
 
 ## Stack
 
