@@ -26,9 +26,9 @@ export function Marquee() {
   return (
     <div className="marquee" aria-hidden="true">
       <div className="marquee-track">
-        {[0, 1].map((copy) =>
-          roles.map((role) => <span key={`${copy}-${role}`}>{role}</span>)
-        )}
+        {roles.map((role) => (
+          <span key={role}>{role}</span>
+        ))}
       </div>
     </div>
   );
