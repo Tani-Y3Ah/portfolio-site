@@ -197,13 +197,14 @@ img {
   filter: var(--dlf);
 }
 
-/* MARQUEE: 45px bar, 1px border, runs edge to edge */
+/* MARQUEE: 45px bar, top/bottom rule, edge to edge, static */
 .marquee {
   left: calc(50% - 2000px);
   top: 363px;
   width: 4000px;
   height: 45px;
-  border: 1px solid var(--ink);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
   background: var(--bg);
   overflow: hidden;
 }
@@ -211,14 +212,14 @@ img {
   display: flex;
   align-items: center;
   gap: 33px;
-  height: 41px;
+  height: 100%;
   margin-left: 1328px;
   width: max-content;
   white-space: nowrap;
-  animation: slide 70s linear infinite;
 }
 .track span {
-  font-size: 24px;
+  font: 400 15px "Jaro", sans-serif;
+  font-variation-settings: "opsz" 6;
   color: var(--ink);
 }
 .track i {
@@ -227,16 +228,6 @@ img {
   border-radius: 50%;
   background: var(--ink);
   flex: none;
-}
-@keyframes slide {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
-  }
 }
 
 /* CARDS */
@@ -270,9 +261,17 @@ img {
 }
 .chev {
   position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 4px;
   height: 8px;
   color: var(--gray);
+}
+.chev svg {
+  display: block;
+  width: 6px;
+  height: 10px;
 }
 .box {
   position: absolute;
