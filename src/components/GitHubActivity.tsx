@@ -3,118 +3,93 @@
 import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
 import {
-  filterActivity,
-  type ActivityItem,
-  type GitHubEvent,
-} from "@/lib/github";
+  normalizeContributions,
+  type ContributionDay,
+} from "@/lib/contributions";
 
 type Status = "loading" | "ready" | "error";
 
+const ENDPOINT = `https://github-contributions-api.jogruber.de/v4/${profile.githubUsername}?y=last`;
+
+type Payload = {
+  total?: { lastYear?: number };
+  contributions?: ContributionDay[];
+};
+
 export function GitHubActivity() {
   const [status, setStatus] = useState<Status>("loading");
-  const [repos, setRepos] = useState<number | null>(null);
-  const [items, setItems] = useState<ActivityItem[]>([]);
+  const [days, setDays] = useState<ContributionDay[]>([]);
+  const [total, setTotal] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    const base = `https://api.github.com/users/${profile.githubUsername}`;
 
-    async function load() {
-      try {
-        const [userResponse, eventsResponse] = await Promise.all([
-          fetch(base),
-          fetch(`${base}/events/public?per_page=30`),
-        ]);
-        if (!userResponse.ok || !eventsResponse.ok) {
-          throw new Error("GitHub API request failed");
-        }
-        const user = (await userResponse.json()) as { public_repos: number };
-        const events = (await eventsResponse.json()) as GitHubEvent[];
+    fetch(ENDPOINT)
+      .then((response) => {
+        if (!response.ok) throw new Error("Contribution request failed");
+        return response.json() as Promise<Payload>;
+      })
+      .then((data) => {
         if (cancelled) return;
-        setRepos(user.public_repos);
-        setItems(filterActivity(events).slice(0, 5));
+        setDays(normalizeContributions(data.contributions ?? []));
+        setTotal(
+          typeof data.total?.lastYear === "number" ? data.total.lastYear : null
+        );
         setStatus("ready");
-      } catch {
+      })
+      .catch(() => {
         if (!cancelled) setStatus("error");
-      }
-    }
+      });
 
-    load();
     return () => {
       cancelled = true;
     };
   }, []);
 
   return (
-    <section className="panel section-gap" id="github">
-      <div className="panel-head">
-        <span className="panel-label">GitHub Activity</span>
+    <section
+      className="panel section-gap"
+      id="github"
+      aria-label="GitHub activity"
+    >
+      <div className="gh-head">
+        <span className="gh-label">07 — github</span>
         <a
-          className="panel-link"
+          className="gh-handle"
           href={profile.github}
           target="_blank"
           rel="noreferrer noopener"
         >
-          View profile →
+          @{profile.githubUsername} ↗
         </a>
       </div>
-      <div className="github-grid">
-        <div className="github-copy">
-          <p>
-            I use GitHub every day to version, review, and ship my work. Here is
-            what I have been doing lately.
+
+      {status === "loading" && <p className="gh-summary">Loading contributions…</p>}
+
+      {status === "error" && (
+        <p className="gh-summary">
+          Live contributions are unavailable right now —{" "}
+          <a href={profile.github}>view my GitHub profile</a>.
+        </p>
+      )}
+
+      {status === "ready" && (
+        <>
+          <p className="gh-summary">
+            {total !== null
+              ? `${total} contributions in the last year`
+              : "Contributions in the last year"}
           </p>
-          <a
-            className="btn"
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            View GitHub profile
-          </a>
-        </div>
-
-        <div aria-live="polite">
-          {status === "loading" && (
-            <p className="muted">Loading recent activity…</p>
-          )}
-
-          {status === "error" && (
-            <p className="muted">
-              Live activity is unavailable right now — visit my GitHub profile
-              to see what I am working on.
-            </p>
-          )}
-
-          {status === "ready" && (
-            <>
-              {repos !== null && (
-                <p className="github-count">
-                  {repos} public {repos === 1 ? "repository" : "repositories"}
-                </p>
-              )}
-              {items.length > 0 ? (
-                <ul className="github-list">
-                  {items.map((item) => (
-                    <li key={item.id}>
-                      <span>{item.label}</span>
-                      <time dateTime={item.date}>
-                        {new Date(item.date).toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
-                        })}
-                      </time>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="muted">No recent public activity to show.</p>
-              )}
-            </>
-          )}
-        </div>
-      </div>
+          <div className="gh-dots" aria-hidden="true">
+            {days.map((day) => (
+              <span
+                key={day.date}
+                className={`gh-dot gh-dot-${day.level}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }
