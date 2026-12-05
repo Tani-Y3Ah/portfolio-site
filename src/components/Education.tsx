@@ -1,12 +1,12 @@
 import { profile } from "@/data/profile";
 
 export function Education() {
-  const { certificate } = profile;
+  const { certificates } = profile;
 
   return (
     <section className="section" id="education">
       <div className="container">
-        <span className="eyebrow">Education & Certificate</span>
+        <span className="eyebrow">Education & Certificates</span>
         <h2>Where I learned.</h2>
         <div className="education-grid">
           <ul className="education-list">
@@ -20,27 +20,28 @@ export function Education() {
             ))}
           </ul>
 
-          <div className="certificate card">
-            <h3>{certificate.name}</h3>
-            <p className="certificate-title">{certificate.title}</p>
-            {certificate.image ? (
-              <img
-                src={certificate.image}
-                alt={`${certificate.name}: ${certificate.title}`}
-              />
-            ) : (
-              <div className="certificate-placeholder">
-                <span>Certificate</span>
-                <p className="muted">Certificate image coming soon.</p>
-              </div>
-            )}
-            {(certificate.issuer || certificate.date) && (
-              <p className="muted certificate-meta">
-                {[certificate.issuer, certificate.date]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-            )}
+          <div className="certificate-list">
+            {certificates.map((certificate) => (
+              <article
+                className="certificate card"
+                key={certificate.image}
+              >
+                <a href={certificate.image} target="_blank" rel="noreferrer noopener">
+                  <img
+                    src={certificate.image}
+                    alt={`${certificate.name}: ${certificate.title}`}
+                    loading="lazy"
+                  />
+                </a>
+                <h3>{certificate.title}</h3>
+                <p className="certificate-title">{certificate.name}</p>
+                <p className="muted certificate-meta">
+                  {[certificate.issuer, certificate.date]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </div>

@@ -56,12 +56,57 @@ export const profile = {
       years: "2021–2022",
     },
   ],
-  certificate: {
-    image: "/certificate.jpg",
-    name: "Certificate of Participation",
-    title:
-      "From Idea to Deployment: Industry Trends in Modern Application Development",
-    issuer: "Assumption College of Davao",
-    date: "March 5, 2026",
-  },
+  certificates: [
+    {
+      image: "/certificates/cybersecurity-101.jpg",
+      name: "Certificate of Participation",
+      title: "Cybersecurity 101: 5 Pillars of InfoSec | Foundational Security",
+      issuer: "UpskillTechPH Training Services",
+      date: "October 18, 2026",
+    },
+    {
+      image: "/certificates/graphic-design-101.jpg",
+      name: "Certificate of Participation",
+      title: "Graphic Design 101: Apparel Mockups | Realistic Merch",
+      issuer: "UpskillTechPH Training Services",
+      date: "October 17, 2026",
+    },
+    {
+      image: "/certificates/ux-ui-olympiad.jpg",
+      name: "Certificate of Recognition",
+      title: "UX/UI Design — IT Olympiad 2026",
+      issuer: "PSITE Region XI · CDITE Region XI",
+      date: "October 16, 2026",
+    },
+    {
+      image: "/certificates/blockchain-fundamentals.jpg",
+      name: "Certificate of Participation",
+      title:
+        "Blockchain Fundamentals: Understanding the Technology Behind Web3",
+      issuer: "Davao DeFi Community · Assumption College of Davao",
+      date: "September 29, 2026",
+    },
+    {
+      image: "/certificates/rust-school.jpg",
+      name: "Certificate of Completion",
+      title: "Rust School: Systems Programming, Web3, Networking",
+      issuer: "H.E.R. DAO",
+      date: "August 21, 2026",
+    },
+    {
+      image: "/certificates/idea-to-deployment.jpg",
+      name: "Certificate of Participation",
+      title:
+        "From Idea to Deployment: Industry Trends in Modern Application Development",
+      issuer: "Assumption College of Davao",
+      date: "March 5, 2026",
+    },
+    {
+      image: "/certificates/sui-builders.jpg",
+      name: "Certificate of Completion",
+      title: "Sui Builders Program Davao: Web3, Move, and the Sui Blockchain",
+      issuer: "YGG Pilipinas · DICT · iIDB · Sui",
+      date: "",
+    },
+  ],
 } as const;
