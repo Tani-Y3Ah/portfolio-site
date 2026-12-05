@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -166,7 +166,7 @@ export function Portfolio() {
       <div className="abs marquee" role="presentation">
         <div className="track">
           {MARQUEE.map((item, i) =>
-            item === "â€¢" ? <i key={i} /> : <span key={i}>{item}</span>
+            item === "\u2022" ? <i key={i} /> : <span key={i}>{item}</span>
           )}
         </div>
       </div>
@@ -288,7 +288,7 @@ export function Portfolio() {
       {/* Let's Get Intouch (818,2318 428x424) */}
       <section className="card" id="contact" style={{ left: 818, top: 2318, width: 428, height: 424 }}>
         <h2 className="t" style={{ left: 22, top: 30.5, fontWeight: 400 }}>
-          Letâ€™s Get Intouch
+          Let&rsquo;s Get Intouch
         </h2>
         <a className="cbox" aria-label="GitHub" href="#" onClick={(e) => e.preventDefault()} style={{ left: 22, top: 59 }}>
           <Iconify className="ic" style={{ left: 20, top: 14, width: 23, height: 23 }} src="https://api.iconify.design/pixel/github.svg" />
