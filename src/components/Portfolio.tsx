@@ -141,9 +141,9 @@ export function Portfolio() {
       </header>
 
       {/* profile (personal details to be filled in later) */}
-      <div className="abs avatar"><img src="/avatar.png" alt="Tanya A. Fontanilla" /></div>
+      <div className="abs avatar"><img src="/avatar.png" alt="Tanya Mae A. Fontanilla" /></div>
       <h1 className="abs name">
-        Tanya A. Fontanilla
+        Tanya Mae A. Fontanilla
         <svg className="verified" viewBox="0 0 24 24" aria-label="Verified">
           <circle cx="12" cy="12" r="12" fill="#1d9bf0" />
           <path
