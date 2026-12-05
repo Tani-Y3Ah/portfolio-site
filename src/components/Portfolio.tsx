@@ -26,6 +26,8 @@ const HALF = Array.from({ length: 10 }, () => [
   "\u2022",
   "WEB DESIGNER",
   "\u2022",
+  "FULLSTACK DEVELOPER",
+  "\u2022",
 ]).flat();
 const MARQUEE = [...HALF, ...HALF];
 
