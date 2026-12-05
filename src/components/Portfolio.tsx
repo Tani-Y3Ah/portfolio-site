@@ -1,0 +1,309 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+// slots at the exact Figma positions: [left, top, width, height]
+const CERTS = [
+  [27, 63, 173, 136],
+  [220, 63, 173, 136],
+  [410, 63, 173, 136],
+  [27, 221, 173, 132],
+  [220, 221, 173, 132],
+  [410, 221, 173, 132],
+];
+const NOTES = [69, 140, 211, 282, 353].map((t) => [27, t, 559, 59]);
+const PROJECTS = [68, 308].flatMap((t) =>
+  [32, 283, 535, 786].map((l) => [l, t, 233, 218])
+);
+const SKILLS = [
+  [45, [137, 242, 347, 452, 557, 662, 767, 872]],
+  [135, [190, 295, 400, 505, 610, 715, 820]],
+].flatMap(([t, ls]) => (ls as number[]).map((l) => [l, t as number, 75, 79]));
+
+// separator dot between marquee words; HALF repeated twice for a seamless loop.
+const HALF = Array.from({ length: 10 }, () => [
+  "FRONTEND DEVELOPER",
+  "\u2022",
+  "WEB DESIGNER",
+  "\u2022",
+]).flat();
+const MARQUEE = [...HALF, ...HALF];
+
+const CHEV = (
+  <svg viewBox="0 0 4 8" aria-hidden="true">
+    <path d="M.5.5L3.5 4 .5 7.5" fill="none" stroke="currentColor" />
+  </svg>
+);
+
+function slot(r: number[], i: number) {
+  return {
+    key: i,
+    className: "box",
+    style: {
+      left: `${r[0]}px`,
+      top: `${r[1]}px`,
+      width: `${r[2]}px`,
+      height: `${r[3]}px`,
+    } as const,
+  };
+}
+
+function Iconify({
+  src,
+  className,
+  style,
+  alt = "",
+}: {
+  src: string;
+  className?: string;
+  style?: React.CSSProperties;
+  alt?: string;
+}) {
+  return (
+    <img
+      alt={alt}
+      src={src}
+      className={className}
+      style={style}
+      onError={(event) => {
+        event.currentTarget.style.visibility = "hidden";
+      }}
+    />
+  );
+}
+
+export function Portfolio() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [themeReady, setThemeReady] = useState(false);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    // keep the 1440px layout intact on smaller screens by scaling it to fit
+    function fit() {
+      if (!stage) return;
+      stage.style.zoom = String(Math.min(1, window.innerWidth / 1440));
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    try {
+      const t = localStorage.getItem("theme");
+      if (t) root.dataset.theme = t;
+    } catch {
+      /* storage unavailable */
+    }
+    setThemeReady(true);
+  }, []);
+
+  function toggleTheme() {
+    const root = document.documentElement;
+    const dark =
+      getComputedStyle(root).getPropertyValue("--bg").trim() === "#111";
+    root.dataset.theme = dark ? "light" : "dark";
+    try {
+      localStorage.setItem("theme", root.dataset.theme);
+    } catch {
+      /* storage unavailable */
+    }
+  }
+
+  return (
+    <div className="stage" id="stage" ref={stageRef} data-ready={themeReady}>
+      <header className="header">
+        <div className="logo">
+          <p>TaNYAbaNi.</p>
+        </div>
+        <a className="nav" style={{ gridColumn: 3 }} href="#projects">
+          PROJECTS
+        </a>
+        <a className="nav" style={{ gridColumn: 4 }} href="#skills">
+          SKILLS
+        </a>
+        <a className="nav" style={{ gridColumn: 5 }} href="#contact">
+          CONTACT{" "}
+        </a>
+        <button
+          className="theme"
+          id="theme"
+          aria-label="Toggle dark mode"
+          onClick={toggleTheme}
+        >
+          <Iconify
+            alt=""
+            src="https://api.iconify.design/ic/round-dark-mode.svg"
+            style={{ width: 28, height: 28 }}
+          />
+        </button>
+      </header>
+
+      {/* profile (personal details to be filled in later) */}
+      <div className="abs avatar" />
+      <h1 className="abs name"> </h1>
+      <svg className="abs verified" viewBox="0 0 24 24" aria-label="Verified">
+        <circle cx="12" cy="12" r="12" fill="#1d9bf0" />
+        <path
+          d="M7 12.5l3.2 3.2L17 9"
+          stroke="#fff"
+          strokeWidth="2.6"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <p className="abs loc" />
+      <a className="abs cv" href="#" onClick={(e) => e.preventDefault()}>
+        <Iconify alt="" src="https://api.iconify.design/pixelarticons/download.svg" />
+        DOWLOAD CV
+      </a>
+
+      {/* marquee */}
+      <div className="abs marquee" role="presentation">
+        <div className="track">
+          {MARQUEE.map((item, i) =>
+            item === "•" ? <i key={i} /> : <span key={i}>{item}</span>
+          )}
+        </div>
+      </div>
+
+      {/* About me (187,451 435x315) */}
+      <section className="card" style={{ left: 187, top: 451, width: 435, height: 315 }}>
+        <Iconify
+          className="ic"
+          style={{ left: 24, top: 15, width: 17, height: 17, transform: "rotate(180deg)" }}
+          src="https://api.iconify.design/wordpress/caution.svg"
+        />
+        <h2 className="t" style={{ left: 44, top: 23.5, fontWeight: 400 }}>
+          About me
+        </h2>
+        <div className="box" style={{ left: 24, top: 45, width: 384, height: 246 }} />
+      </section>
+
+      {/* Educational background (187,776 435x485) */}
+      <section className="card" style={{ left: 187, top: 776, width: 435, height: 485 }}>
+        <Iconify
+          className="ic"
+          style={{ left: 38, top: 30, width: 17, height: 17 }}
+          src="https://api.iconify.design/boxicons/education-filled.svg"
+        />
+        <h2 className="t" style={{ left: 65, top: 38.5, lineHeight: "25px", fontWeight: 400 }}>
+          Educational Background
+        </h2>
+        <div className="abs" style={{ left: 46, top: 78, width: 2, height: 318, background: "var(--ink)" }} />
+        <i className="dot" style={{ left: 42, top: 71 }} />
+        <i className="dot" style={{ left: 42, top: 177 }} />
+        <i className="dot" style={{ left: 42, top: 283 }} />
+        <i className="dot" style={{ left: 42, top: 389 }} />
+      </section>
+
+      {/* Certificates (631,451 615x376) */}
+      <section className="card" id="certs" style={{ left: 631, top: 451, width: 615, height: 376 }}>
+        <Iconify
+          className="ic"
+          style={{ left: 27, top: 17, width: 17, height: 17, transform: "rotate(180deg)" }}
+          src="https://api.iconify.design/wordpress/caution.svg"
+        />
+        <h2 className="t" style={{ left: 47, top: 25.5, fontWeight: 400 }}>
+          Certificates
+        </h2>
+        <a className="link" href="#" onClick={(e) => e.preventDefault()} style={{ right: 35, top: 28 }}>
+          All Certifications
+        </a>
+        <span className="chev" style={{ left: 583, top: 25 }}>{CHEV}</span>
+        {CERTS.map((r, i) => <a href="#" aria-label={`Certificate ${i + 1}`} onClick={(e) => e.preventDefault()} {...slot(r, i)} />)}      </section>
+
+      {/* Notes & Learnings (631,836 615x427) */}
+      <section className="card" id="notes" style={{ left: 631, top: 836, width: 615, height: 427 }}>
+        <Iconify
+          className="ic"
+          style={{ left: 27, top: 17, width: 17, height: 17, transform: "rotate(180deg)" }}
+          src="https://api.iconify.design/wordpress/caution.svg"
+        />
+        <h2 className="t" style={{ left: 47, top: 25.5, fontWeight: 400 }}>
+          Notes &amp; Learnings
+        </h2>
+        <a className="link" href="#" onClick={(e) => e.preventDefault()} style={{ right: 35, top: 28 }}>
+          All Notes &amp; Learnings
+        </a>
+        <span className="chev" style={{ left: 583, top: 25 }}>{CHEV}</span>
+        {NOTES.map((r, i) => <a href="#" aria-label={`Note ${i + 1}`} onClick={(e) => e.preventDefault()} {...slot(r, i)} />)}
+      </section>
+
+      {/* Projects (187,1270 1059x560) */}
+      <section className="card" id="projects" style={{ left: 187, top: 1270, width: 1059, height: 560 }}>
+        <h2 className="t" style={{ left: 32, top: 29.5, lineHeight: "25px", fontWeight: 400 }}>
+          Projects
+        </h2>
+        <a className="link" href="#" onClick={(e) => e.preventDefault()} style={{ right: 50, top: 29 }}>
+          All projects
+        </a>
+        <span className="chev" style={{ left: 1014, top: 27 }}>{CHEV}</span>
+        {PROJECTS.map((r, i) => <a href="#" aria-label={`Project ${i + 1}`} onClick={(e) => e.preventDefault()} {...slot(r, i)} />)}
+      </section>
+
+      {/* Skills (187,1839 1059x260) */}
+      <section className="card" id="skills" style={{ left: 187, top: 1839, width: 1059, height: 260 }}>
+        <h2 className="t" style={{ left: 28, top: 25.5, fontWeight: 400 }}>
+          Skills
+        </h2>
+        <a className="link" href="#" onClick={(e) => e.preventDefault()} style={{ right: 49, top: 24, fontSize: 24 }}>
+          View All
+        </a>
+        <span className="chev" style={{ left: 1014, top: 21 }}>{CHEV}</span>
+        {SKILLS.map((r, i) => <div {...slot(r, i)} />)}
+      </section>
+
+      {/* Github Activity (187,2114 1059x189) */}
+      <section className="card" id="github" style={{ left: 187, top: 2114, width: 1059, height: 189 }}>
+        <h2 className="t" style={{ left: 28, top: 30.5, fontWeight: 400 }}>
+          Github Activity
+        </h2>
+        <img
+          id="ghchart"
+          className="abs"
+          alt="GitHub contribution graph"
+          style={{ left: 28, top: 60, maxWidth: 1000, height: 110 }}
+          onError={(event) => {
+            event.currentTarget.style.display = "none";
+          }}
+        />
+      </section>
+
+      {/* Outside the IDE (187,2318 615x424) */}
+      <section className="card" id="ide" style={{ left: 187, top: 2318, width: 615, height: 424 }}>
+        <h2 className="t" style={{ left: 25, top: 29.5, fontWeight: 400 }}>
+          Outside the IDE
+        </h2>
+        <div className="abs" style={{ left: 264, top: 119, width: 245, height: 218, background: "#6a6a6a", border: "1px solid #000" }} />
+        <div className="abs" style={{ left: 336, top: 45, width: 245, height: 218, background: "#4a4a4a", border: "1px solid #000" }} />
+        <div className="abs" style={{ left: 311, top: 154, width: 245, height: 218, background: "#000", border: "1px solid #000" }} />
+        <div className="box" style={{ left: 15, top: 62, width: 216, height: 323 }} />
+      </section>
+
+      {/* Let's Get Intouch (818,2318 428x424) */}
+      <section className="card" id="contact" style={{ left: 818, top: 2318, width: 428, height: 424 }}>
+        <h2 className="t" style={{ left: 22, top: 30.5, fontWeight: 400 }}>
+          Let’s Get Intouch
+        </h2>
+        <a className="cbox" aria-label="GitHub" href="#" onClick={(e) => e.preventDefault()} style={{ left: 22, top: 59 }}>
+          <Iconify className="ic" style={{ left: 20, top: 14, width: 23, height: 23 }} src="https://api.iconify.design/pixel/github.svg" />
+        </a>
+        <a className="cbox" aria-label="Google" href="#" onClick={(e) => e.preventDefault()} style={{ left: 21, top: 130 }}>
+          <Iconify className="ic" style={{ left: 23, top: 14, width: 23, height: 23 }} src="https://api.iconify.design/pixel/google.svg" />
+        </a>
+        <a className="cbox" aria-label="Facebook" href="#" onClick={(e) => e.preventDefault()} style={{ left: 21, top: 201 }}>
+          <Iconify className="ic" style={{ left: 25, top: 14, width: 23, height: 23 }} src="https://api.iconify.design/pixel/facebook-round.svg" />
+        </a>
+        <a className="cbox" aria-label="LinkedIn" href="#" onClick={(e) => e.preventDefault()} style={{ left: 21, top: 272 }}>
+          <Iconify className="ic" style={{ left: 23, top: 13, width: 24, height: 24 }} src="https://api.iconify.design/pixel/linkedin.svg" />
+        </a>
+        <a className="cbox" aria-label="Instagram" href="#" onClick={(e) => e.preventDefault()} style={{ left: 21, top: 343 }}>
+          <Iconify className="ic" style={{ left: 21, top: 13, width: 25, height: 25 }} src="https://api.iconify.design/selfhst/instagram-dark.svg" />
+        </a>
+      </section>
+    </div>
+  );
+}

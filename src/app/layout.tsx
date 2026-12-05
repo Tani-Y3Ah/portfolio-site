@@ -1,53 +1,34 @@
 import type { Metadata } from "next";
-import { Chathura, Instrument_Serif, Jaro } from "next/font/google";
 import "./globals.css";
-
-const chathura = Chathura({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-titles",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const jaro = Jaro({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-jaro",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Tanya Fontanilla | Portfolio",
-  description:
-    "Full-stack developer from Samal Island building useful web apps with Next.js, TypeScript, and Supabase.",
-  openGraph: {
-    title: "Tanya Fontanilla | Portfolio",
-    description:
-      "Full-stack developer from Samal Island building useful web apps with Next.js, TypeScript, and Supabase.",
-    type: "website",
-  },
+  description: "Portfolio",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${chathura.variable} ${instrumentSerif.variable} ${jaro.variable}`}
-    >
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        {/* Fonts used in the Figma file: Jaro (nav/logo), Chathura (all labels), Instrument Serif (name + CV button) */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Chathura&family=Instrument+Serif&family=Jaro:opsz@6..72&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body>
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}",
+              "try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}",
           }}
         />
         {children}
