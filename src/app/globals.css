@@ -1,4 +1,4 @@
-/* Every number below is copied from the Figma frame "Portfolio" (1440 x 2855). */
+﻿/* Every number below is copied from the Figma frame "Portfolio" (1440 x 2855). */
 :root {
   --bg: #fff;
   --ink: #000;
@@ -143,20 +143,25 @@ img {
 .name {
   left: 370px;
   top: 200px;
-  width: 181px;
+  width: auto;
   height: 38px;
   font: 400 32px "Instrument Serif", serif;
   color: #020202;
-  white-space: pre;
+  white-space: nowrap;
+  overflow: visible;
+}
+.name .verified {
+  vertical-align: middle;
 }
 :root[data-theme="dark"] .name {
   color: var(--ink);
 }
 .verified {
-  left: 555px;
-  top: 214px;
+  position: static;
   width: 14px;
   height: 14px;
+  margin-left: 8px;
+  overflow: visible;
 }
 .loc {
   left: 373px;
