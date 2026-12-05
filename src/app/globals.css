@@ -78,27 +78,29 @@ img {
 }
 
 /* nav */
+/* header: matches Figma HEADER 1440x70 */
 .nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22px clamp(20px, 7vw, 90px);
-  position: sticky;
-  top: 0;
-  background: var(--bg);
+  height: 70px;
+  padding: 13.5px clamp(20px, 7vw, 88px);
+  background: transparent;
   z-index: 5;
 }
 
-.logo,
+.logo {
+  font: 400 18px/22px var(--font-jaro), sans-serif;
+}
+
 .nav a {
-  font: 800 15px var(--display);
-  letter-spacing: 0.02em;
+  font: 400 18px/22px var(--font-jaro), sans-serif;
 }
 
 .nav ul {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 3vw, 40px);
+  gap: clamp(14px, 2vw, 40px);
   list-style: none;
   padding: 0;
 }
@@ -106,10 +108,12 @@ img {
 .theme {
   background: none;
   border: 0;
-  color: var(--muted);
+  color: #757575;
   cursor: pointer;
   padding: 4px;
   display: grid;
+  width: 28px;
+  height: 28px;
 }
 
 /* profile */

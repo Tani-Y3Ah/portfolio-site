@@ -42,7 +42,7 @@ export default function Home() {
     <>
       <header className="nav">
         <a className="logo" href="#top">
-          TanYabani.
+          TaNYAbaNi.
         </a>
         <nav>
           <ul>

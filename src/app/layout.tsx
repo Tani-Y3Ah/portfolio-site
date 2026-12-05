@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Rajdhani, Syne } from "next/font/google";
+import { Instrument_Serif, Jaro, Rajdhani, Syne } from "next/font/google";
 import "./globals.css";
 
 const syne = Syne({
@@ -23,6 +23,13 @@ const rajdhani = Rajdhani({
   display: "swap",
 });
 
+const jaro = Jaro({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-jaro",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Tanya Fontanilla | Portfolio",
   description:
@@ -41,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${instrumentSerif.variable} ${rajdhani.variable}`}
+      className={`${syne.variable} ${instrumentSerif.variable} ${rajdhani.variable} ${jaro.variable}`}
     >
       <body>
         <script
