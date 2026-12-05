@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Jaro, Rajdhani, Syne } from "next/font/google";
+import { Chathura, Instrument_Serif, Jaro } from "next/font/google";
 import "./globals.css";
 
-const syne = Syne({
+const chathura = Chathura({
   subsets: ["latin"],
-  weight: ["700", "800"],
-  variable: "--font-display",
+  weight: "400",
+  variable: "--font-titles",
   display: "swap",
 });
 
@@ -13,13 +13,6 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-serif",
-  display: "swap",
-});
-
-const rajdhani = Rajdhani({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
   display: "swap",
 });
 
@@ -48,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${instrumentSerif.variable} ${rajdhani.variable} ${jaro.variable}`}
+      className={`${chathura.variable} ${instrumentSerif.variable} ${jaro.variable}`}
     >
       <body>
         <script

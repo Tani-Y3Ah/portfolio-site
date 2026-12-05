@@ -2,13 +2,13 @@
   --bg: #fff;
   --ink: #000;
   --card: #d9d9d9;
-  --muted: #7a7a7a;
+  --muted: #757575;
   --pill: #6f6f6f;
   --pillText: #fff;
   --slot: #fff;
-  --display: var(--font-display), system-ui, sans-serif;
+  --display: var(--font-titles), system-ui, sans-serif;
   --serif: var(--font-serif), Georgia, serif;
-  --body: var(--font-body), system-ui, sans-serif;
+  --body: var(--font-titles), system-ui, sans-serif;
 }
 
 :root[data-theme="dark"] {
@@ -164,12 +164,14 @@ img {
 .cv {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
+  height: 30px;
   background: var(--pill);
   color: var(--pillText);
   font: 400 12px var(--serif);
-  padding: 8px 18px;
-  border-radius: 99px;
+  padding: 10px;
+  border-radius: 20px;
 }
 
 .cv.is-placeholder {
@@ -229,7 +231,7 @@ main {
 }
 
 .card {
-  border: 1px solid var(--card);
+  border: 1px solid #BFBFBF;
   padding: 22px 24px;
 }
 
@@ -242,7 +244,10 @@ main {
 }
 
 .head h2 {
-  font: inherit;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 400;
+  font-style: inherit;
   display: flex;
   align-items: center;
   gap: 8px;
