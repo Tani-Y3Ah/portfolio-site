@@ -176,11 +176,11 @@ img {
   white-space: nowrap;
 }
 .cv {
-  left: 373px;
+  left: 375px;
   top: 272px;
   width: 108px;
   height: 30px;
-  padding: 10px;
+  padding: 10px 12px 10px 8px;
   gap: 10px;
   border-radius: 20px;
   background: var(--pill);
