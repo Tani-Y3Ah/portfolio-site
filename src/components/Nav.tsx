@@ -1,10 +1,8 @@
-import { profile } from "@/data/profile";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const links = [
-  ["About", "#about"],
-  ["Skills", "#skills"],
   ["Projects", "#projects"],
-  ["Journey", "#journey"],
+  ["Skills", "#skills"],
   ["Contact", "#contact"],
 ] as const;
 
@@ -13,7 +11,7 @@ export function Nav() {
     <header className="nav">
       <div className="container nav-inner">
         <a href="#top" className="nav-brand">
-          {profile.name}
+          ToNYyBanN.
         </a>
         <nav aria-label="Main">
           <ul className="nav-links">
@@ -24,9 +22,7 @@ export function Nav() {
             ))}
           </ul>
         </nav>
-        <a href={`mailto:${profile.email}`} className="btn btn-primary nav-cta">
-          Contact
-        </a>
+        <ThemeToggle />
       </div>
     </header>
   );

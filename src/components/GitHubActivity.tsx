@@ -46,17 +46,26 @@ export function GitHubActivity() {
   }, []);
 
   return (
-    <section className="section" id="github">
-      <div className="container github-grid">
-        <div>
-          <span className="eyebrow">GitHub</span>
-          <h2>Building in public.</h2>
-          <p className="lede">
+    <section className="panel section-gap" id="github">
+      <div className="panel-head">
+        <span className="panel-label">GitHub Activity</span>
+        <a
+          className="panel-link"
+          href={profile.github}
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          View profile →
+        </a>
+      </div>
+      <div className="github-grid">
+        <div className="github-copy">
+          <p>
             I use GitHub every day to version, review, and ship my work. Here is
             what I have been doing lately.
           </p>
           <a
-            className="btn btn-ghost"
+            className="btn"
             href={profile.github}
             target="_blank"
             rel="noreferrer noopener"
@@ -65,7 +74,7 @@ export function GitHubActivity() {
           </a>
         </div>
 
-        <div className="github-panel card" aria-live="polite">
+        <div aria-live="polite">
           {status === "loading" && (
             <p className="muted">Loading recent activity…</p>
           )}
@@ -80,7 +89,9 @@ export function GitHubActivity() {
           {status === "ready" && (
             <>
               {repos !== null && (
-                <p className="github-count">{repos} public repositories</p>
+                <p className="github-count">
+                  {repos} public {repos === 1 ? "repository" : "repositories"}
+                </p>
               )}
               {items.length > 0 ? (
                 <ul className="github-list">

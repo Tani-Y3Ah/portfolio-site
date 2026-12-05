@@ -42,7 +42,7 @@ export const profile = {
   education: [
     {
       school: "Assumption College of Davao",
-      detail: "Currently studying",
+      detail: "BS in Information Technology",
       years: "Present",
     },
     {
@@ -54,6 +54,11 @@ export const profile = {
       school: "Nieves Villarica National High School",
       detail: "Junior High School",
       years: "2021–2022",
+    },
+    {
+      school: "Nieves Villarica Elementary School",
+      detail: "Elementary",
+      years: "2015–2019",
     },
   ],
   certificates: [

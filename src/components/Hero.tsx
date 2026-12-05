@@ -3,34 +3,33 @@ import { profile } from "@/data/profile";
 export function Hero() {
   return (
     <section className="hero" id="top">
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <span className="eyebrow">{profile.role}</span>
-          <h1>I build useful things for real people.</h1>
-          <p className="lede">
-            Full-stack developer from Samal Island. I turn ideas into working
-            web apps — from the database to the last pixel.
-          </p>
-          <p className="hero-location">{profile.location}</p>
-          <div className="hero-actions">
-            <a href={`mailto:${profile.email}`} className="btn btn-primary">
-              Email me
-            </a>
-            <a href="#projects" className="btn btn-ghost">
-              See my work
-            </a>
+      <div className="container hero-inner">
+        {profile.photo ? (
+          <img className="hero-photo" src={profile.photo} alt={profile.name} />
+        ) : (
+          <div className="hero-photo-placeholder" aria-hidden="true">
+            TF
           </div>
-        </div>
-        <div className="hero-photo">
-          {profile.photo ? (
-            <img src={profile.photo} alt={profile.name} />
-          ) : (
-            <div className="hero-photo-placeholder" aria-label={profile.name}>
-              TF
-            </div>
-          )}
+        )}
+        <div>
+          <h1 className="hero-name">{profile.name}</h1>
+          <p className="hero-location">{profile.location}</p>
         </div>
       </div>
     </section>
+  );
+}
+
+const roles = ["Full-Stack Developer", "Web Developer", "UI/UX Designer"];
+
+export function Marquee() {
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee-track">
+        {[0, 1].map((copy) =>
+          roles.map((role) => <span key={`${copy}-${role}`}>{role}</span>)
+        )}
+      </div>
+    </div>
   );
 }

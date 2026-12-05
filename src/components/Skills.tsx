@@ -9,24 +9,26 @@ const groups = [
 
 export function Skills() {
   return (
-    <section className="section" id="skills">
-      <div className="container">
-        <span className="eyebrow">Skills</span>
-        <h2>What I work with.</h2>
-        <div className="skills-grid">
-          {groups.map(([label, items]) => (
-            <div className="skill-group" key={label}>
-              <h3>{label}</h3>
-              <ul className="chip-list">
-                {items.map((item) => (
-                  <li className="chip" key={item}>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+    <section className="panel section-gap" id="skills">
+      <div className="panel-head">
+        <span className="panel-label">Skills</span>
+        <span className="panel-link">
+          View all →
+        </span>
+      </div>
+      <div className="skills-groups">
+        {groups.map(([label, items]) => (
+          <div className="skill-group" key={label}>
+            <h3>{label}</h3>
+            <div className="skill-items">
+              {items.map((item) => (
+                <span className="chip" key={item}>
+                  {item}
+                </span>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );
