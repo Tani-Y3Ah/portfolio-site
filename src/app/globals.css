@@ -204,7 +204,7 @@ img {
   width: 4000px;
   height: 45px;
   border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
   background: var(--bg);
   overflow: hidden;
 }
