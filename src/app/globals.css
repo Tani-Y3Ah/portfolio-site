@@ -83,7 +83,7 @@ img {
   z-index: 10;
   height: 70px;
   margin-bottom: -70px;
-  background: var(--bg);
+  background: transparent;
   display: grid;
   grid-template-columns: 250px 690px 90px 90px 90px 90px;
   gap: 10px;
