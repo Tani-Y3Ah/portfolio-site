@@ -148,10 +148,10 @@ export default function Home() {
                   {INFO_ICON}
                   Certificates
                 </h2>
-                <a href="#certificates">All Certifications &rsaquo;</a>
+                <a href="/certifications">All Certifications &rsaquo;</a>
               </div>
               <div className="certs" id="certificates">
-                {profile.certificates.map((certificate) => (
+                {profile.certificates.slice(0, 6).map((certificate) => (
                   <a
                     className="slot"
                     key={certificate.image}
