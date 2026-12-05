@@ -141,7 +141,7 @@ export function Portfolio() {
       </header>
 
       {/* profile (personal details to be filled in later) */}
-      <div className="abs avatar" />
+      <div className="abs avatar"><img src="/avatar.png" alt="Tanya A. Fontanilla" /></div>
       <h1 className="abs name">Tanya A. Fontanilla</h1>
       <svg className="abs verified" viewBox="0 0 24 24" aria-label="Verified">
         <circle cx="12" cy="12" r="12" fill="#1d9bf0" />
@@ -154,7 +154,7 @@ export function Portfolio() {
           strokeLinejoin="round"
         />
       </svg>
-      <p className="abs loc">Island Garden City of Samal</p>
+      <p className="abs loc">Island Garden City of Samal, Davao del Norte, Philippines</p>
       <a className="abs cv" href="#" onClick={(e) => e.preventDefault()}>
         <Iconify alt="" src="https://api.iconify.design/pixelarticons/download.svg" />
         DOWLOAD CV
