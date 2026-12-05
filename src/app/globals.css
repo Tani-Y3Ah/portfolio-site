@@ -216,6 +216,7 @@ img {
   margin-left: 1328px;
   width: max-content;
   white-space: nowrap;
+  animation: slide 70s linear infinite;
 }
 .track span {
   font: 400 15px "Jaro", sans-serif;
@@ -228,6 +229,16 @@ img {
   border-radius: 50%;
   background: var(--ink);
   flex: none;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
 }
 
 /* CARDS */
