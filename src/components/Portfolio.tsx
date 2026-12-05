@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -142,7 +142,7 @@ export function Portfolio() {
 
       {/* profile (personal details to be filled in later) */}
       <div className="abs avatar" />
-      <h1 className="abs name"> </h1>
+      <h1 className="abs name">Tanya A. Fontanilla</h1>
       <svg className="abs verified" viewBox="0 0 24 24" aria-label="Verified">
         <circle cx="12" cy="12" r="12" fill="#1d9bf0" />
         <path
@@ -154,7 +154,7 @@ export function Portfolio() {
           strokeLinejoin="round"
         />
       </svg>
-      <p className="abs loc" />
+      <p className="abs loc">Island Garden City of Samal</p>
       <a className="abs cv" href="#" onClick={(e) => e.preventDefault()}>
         <Iconify alt="" src="https://api.iconify.design/pixelarticons/download.svg" />
         DOWLOAD CV
@@ -164,7 +164,7 @@ export function Portfolio() {
       <div className="abs marquee" role="presentation">
         <div className="track">
           {MARQUEE.map((item, i) =>
-            item === "•" ? <i key={i} /> : <span key={i}>{item}</span>
+            item === "â€¢" ? <i key={i} /> : <span key={i}>{item}</span>
           )}
         </div>
       </div>
@@ -286,7 +286,7 @@ export function Portfolio() {
       {/* Let's Get Intouch (818,2318 428x424) */}
       <section className="card" id="contact" style={{ left: 818, top: 2318, width: 428, height: 424 }}>
         <h2 className="t" style={{ left: 22, top: 30.5, fontWeight: 400 }}>
-          Let’s Get Intouch
+          Letâ€™s Get Intouch
         </h2>
         <a className="cbox" aria-label="GitHub" href="#" onClick={(e) => e.preventDefault()} style={{ left: 22, top: 59 }}>
           <Iconify className="ic" style={{ left: 20, top: 14, width: 23, height: 23 }} src="https://api.iconify.design/pixel/github.svg" />
