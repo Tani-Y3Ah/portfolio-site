@@ -116,9 +116,9 @@ export function Portfolio() {
   return (
     <div className="stage" id="stage" ref={stageRef} data-ready={themeReady}>
       <header className="header">
-        <div className="logo">
+        <a className="logo" href="#stage">
           <p>TaNYAbaNi.</p>
-        </div>
+        </a>
         <a className="nav" style={{ gridColumn: 3 }} href="#projects">
           PROJECTS
         </a>
