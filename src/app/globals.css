@@ -293,7 +293,7 @@ img {
 .about-text {
   border: 0;
   padding: 6px 10px;
-  font-size: 24px;
+  font-size: 30px;
   line-height: 1.08;
   color: var(--ink);
   overflow-y: auto;
@@ -315,6 +315,7 @@ img {
 .about-text strong {
   font-family: "Chela One", Chathura, sans-serif;
   font-weight: 400;
+  font-size: 13px;
 }
 .sub {
   position: absolute;

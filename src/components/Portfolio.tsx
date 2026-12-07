@@ -279,11 +279,11 @@ export function Portfolio() {
           style={{ left: 24, top: 45, width: 384, height: 262 }}
         >
           <p>
-            I&apos;m an aspiring <strong>IT professional</strong> passionate
-            about turning ideas into digital solutions. I explore web and app
-            development, leveraging AI tools like <strong>Claude</strong>,{" "}
-            <strong>Gemini</strong>, and <strong>ChatGPT</strong> to build,
-            experiment, and innovate.
+            I&apos;m an aspiring {"</>"} <strong>IT professional</strong>{" "}
+            passionate about turning ideas into digital solutions. I explore web
+            and app development, leveraging AI tools like{" "}
+            <strong>Claude</strong>, <strong>Gemini</strong>, and{" "}
+            <strong>ChatGPT</strong> to build, experiment, and innovate.
           </p>
           <p>
             Always learning and adapting, I strive to turn possibilities into
