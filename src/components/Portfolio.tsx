@@ -290,7 +290,7 @@ export function Portfolio() {
             practical experiences.
           </p>
           <p>
-            <strong>
+            <strong className="cta">
               Have an idea? Let&apos;s build something meaningful together.
             </strong>
           </p>
