@@ -39,7 +39,7 @@ The site is a static export, so any static host works. The first deploy target
 is Vercel:
 
 ```bash
-npx vercel --prod
+npx vercel --prod --scope fontanillatanya1-3663s-projects
 ```
 
 ## Custom `.dev` domain (later)
