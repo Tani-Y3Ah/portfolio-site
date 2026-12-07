@@ -1,4 +1,4 @@
-﻿/* Every number below is copied from the Figma frame "Portfolio" (1440 x 2855). */
+/* Every number below is copied from the Figma frame "Portfolio" (1440 x 2855). */
 :root {
   --bg: #fff;
   --ink: #000;
@@ -291,15 +291,15 @@ img {
   object-fit: cover;
 }
 .about-text {
-  padding: 8px 10px;
-  font-size: 24px;
-  line-height: 1.1;
+  padding: 6px 10px;
+  font-size: 28px;
+  line-height: 1.08;
   color: var(--ink);
   overflow-y: auto;
   scrollbar-width: thin;
 }
 .about-text p {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 .about-text p:last-child {
   margin-bottom: 0;
