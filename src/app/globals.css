@@ -291,6 +291,7 @@ img {
   object-fit: cover;
 }
 .about-text {
+  border: 0;
   padding: 6px 10px;
   font-size: 28px;
   line-height: 1.08;
