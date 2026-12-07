@@ -291,16 +291,25 @@ img {
   object-fit: cover;
 }
 .about-text {
-  padding: 9px 11px;
-  font-size: 19px;
-  line-height: 1.15;
+  padding: 8px 10px;
+  font-size: 24px;
+  line-height: 1.1;
   color: var(--ink);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 .about-text p {
-  margin: 0 0 5px;
+  margin: 0 0 6px;
 }
 .about-text p:last-child {
   margin-bottom: 0;
+}
+.about-text::-webkit-scrollbar {
+  width: 6px;
+}
+.about-text::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 3px;
 }
 .about-text strong {
   font-weight: 700;
