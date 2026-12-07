@@ -3,14 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 
 // slots at the exact Figma positions: [left, top, width, height]
-const CERTS = [
-  [27, 63, 173, 136],
-  [220, 63, 173, 136],
-  [410, 63, 173, 136],
-  [27, 221, 173, 132],
-  [220, 221, 173, 132],
-  [410, 221, 173, 132],
-];
+const CERTS = [63, 221].flatMap((t) =>
+  [27, 219.5, 412].map((l) => [l, t, 176, 125])
+);
+const CERT_IMAGES = [
+  ["/certs/01-seminar.png", "Certificate: From Idea to Deployment seminar"],
+  ["/certs/02-rust-school.png", "Certificate: Rust School completion"],
+  ["/certs/03-blockchain.png", "Certificate: Blockchain Fundamentals"],
+  ["/certs/04-ux-ui.png", "Certificate: UX/UI Design, IT Olympiad"],
+  ["/certs/05-sui-builders.png", "Certificate: Sui Builders Program"],
+  ["/certs/06-cybersecurity.png", "Certificate: Cybersecurity 101"],
+] as const;
 const NOTES = [69, 140, 211, 282, 353].map((t) => [27, t, 559, 59]);
 const PROJECTS = [68, 308].flatMap((t) =>
   [32, 283, 535, 786].map((l) => [l, t, 233, 218])
@@ -273,13 +276,14 @@ export function Portfolio() {
         </h2>
         <div
           className="box about-text"
-          style={{ left: 24, top: 45, width: 384, height: 246 }}
+          style={{ left: 24, top: 45, width: 384, height: 262 }}
         >
           <p>
             I&apos;m an aspiring <strong>IT professional</strong> passionate
             about turning ideas into digital solutions. I explore web and app
-            development, leveraging AI tools like Claude, Gemini, and ChatGPT to
-            build, experiment, and innovate.
+            development, leveraging AI tools like <strong>Claude</strong>,{" "}
+            <strong>Gemini</strong>, and <strong>ChatGPT</strong> to build,
+            experiment, and innovate.
           </p>
           <p>
             Always learning and adapting, I strive to turn possibilities into
@@ -324,7 +328,12 @@ export function Portfolio() {
           All Certifications
         </a>
         <span className="chev" style={{ left: 583, top: 25 }}>{CHEV}</span>
-        {CERTS.map((r, i) => <a href="#" aria-label={`Certificate ${i + 1}`} onClick={(e) => e.preventDefault()} {...slot(r, i)} />)}      </section>
+        {CERTS.map((r, i) => (
+          <a href="#" aria-label={CERT_IMAGES[i][1]} onClick={(e) => e.preventDefault()} {...slot(r, i)}>
+            <img src={CERT_IMAGES[i][0]} alt={CERT_IMAGES[i][1]} />
+          </a>
+        ))}
+      </section>
 
       {/* Notes & Learnings (631,836 615x427) */}
       <section className="card" id="notes" style={{ left: 631, top: 836, width: 615, height: 427 }}>
