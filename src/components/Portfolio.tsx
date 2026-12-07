@@ -21,12 +21,16 @@ const SKILLS = [
 ].flatMap(([t, ls]) => (ls as number[]).map((l) => [l, t as number, 75, 79]));
 
 // separator dot between marquee words; HALF repeated twice for a seamless loop.
-const HALF = Array.from({ length: 10 }, () => [
-  "FRONTEND DEVELOPER",
+const HALF = Array.from({ length: 5 }, () => [
+  "AI-ASSISTED DEVELOPMENT",
   "\u2022",
-  "WEB DESIGNER",
+  "WEB DEVELOPMENT",
   "\u2022",
-  "FULLSTACK DEVELOPER",
+  "APPLICATION DEVELOPMENT",
+  "\u2022",
+  "AGENTIC WORKFLOWS",
+  "\u2022",
+  "TECHNOLOGY EXPLORATION",
   "\u2022",
 ]).flat();
 const MARQUEE = [...HALF, ...HALF];
