@@ -271,7 +271,35 @@ export function Portfolio() {
         <h2 className="t" style={{ left: 44, top: 23.5, fontWeight: 400 }}>
           About me
         </h2>
-        <div className="box" style={{ left: 24, top: 45, width: 384, height: 246 }} />
+        <div
+          className="box about-text"
+          style={{ left: 24, top: 45, width: 384, height: 246 }}
+        >
+          <p>
+            I&apos;m an aspiring <strong>IT professional</strong> who loves
+            turning ideas into digital experiences. I explore{" "}
+            <strong>web development</strong>,{" "}
+            <strong>application development</strong>, and{" "}
+            <strong>AI-powered technologies</strong>, using tools like Claude,
+            Gemini, and ChatGPT to bring concepts to life.
+          </p>
+          <p>
+            These days, I&apos;m focused on{" "}
+            <strong>AI-assisted development</strong>, experimenting with agentic
+            workflows, and building platforms that solve real problems.
+          </p>
+          <p>
+            I enjoy taking rough ideas, exploring what&apos;s possible, and
+            transforming them into something people can actually use. I&apos;m
+            always learning, adapting, and discovering better ways to build.
+          </p>
+          <p>
+            <strong>
+              Have an idea? Let&apos;s explore what&apos;s possible and build
+              something meaningful together.
+            </strong>
+          </p>
+        </div>
       </section>
 
       {/* Educational background (187,776 435x485) */}

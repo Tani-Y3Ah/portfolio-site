@@ -290,6 +290,21 @@ img {
   height: 100%;
   object-fit: cover;
 }
+.about-text {
+  padding: 9px 11px;
+  font-size: 19px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.about-text p {
+  margin: 0 0 5px;
+}
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+.about-text strong {
+  font-weight: 700;
+}
 .sub {
   position: absolute;
   height: 13px;
