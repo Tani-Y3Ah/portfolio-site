@@ -80,6 +80,7 @@ function Iconify({
 
 export function Portfolio() {
   const stageRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [themeReady, setThemeReady] = useState(false);
 
   useEffect(() => {
@@ -92,6 +93,89 @@ export function Portfolio() {
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    let x = 0;
+    // one half of the duplicated track; measured so the loop has no seam
+    const period = () => {
+      const n = track.children.length / 2;
+      if (!n) return 0;
+      const first = track.children[0] as HTMLElement;
+      const secondHalf = track.children[n] as HTMLElement;
+      return secondHalf.offsetLeft - first.offsetLeft;
+    };
+    const wrap = () => {
+      const p = period();
+      if (!p) return;
+      while (x <= -p) x += p;
+      while (x > 0) x -= p;
+    };
+    const render = () => {
+      track.style.transform = `translateX(${x}px)`;
+    };
+    let speed = 80; // px per second
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) speed = 0;
+    let dragging = false;
+    let startX = 0;
+    let startOffset = 0;
+    let last = performance.now();
+    let raf = 0;
+
+    const tick = (now: number) => {
+      const dt = Math.min(50, now - last) / 1000;
+      last = now;
+      if (!dragging) {
+        x -= speed * dt;
+        wrap();
+        render();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    const down = (event: PointerEvent) => {
+      dragging = true;
+      startX = event.clientX;
+      startOffset = x;
+      track.classList.add("dragging");
+      try {
+        track.setPointerCapture(event.pointerId);
+      } catch {
+        /* synthetic pointer */
+      }
+    };
+    const move = (event: PointerEvent) => {
+      if (!dragging) return;
+      x = startOffset + (event.clientX - startX);
+      wrap();
+      render();
+    };
+    const up = (event: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      last = performance.now();
+      track.classList.remove("dragging");
+      try {
+        track.releasePointerCapture(event.pointerId);
+      } catch {
+        /* synthetic pointer */
+      }
+    };
+
+    track.addEventListener("pointerdown", down);
+    track.addEventListener("pointermove", move);
+    track.addEventListener("pointerup", up);
+    track.addEventListener("pointercancel", up);
+    return () => {
+      cancelAnimationFrame(raf);
+      track.removeEventListener("pointerdown", down);
+      track.removeEventListener("pointermove", move);
+      track.removeEventListener("pointerup", up);
+      track.removeEventListener("pointercancel", up);
+    };
   }, []);
 
   useEffect(() => {
@@ -170,7 +254,7 @@ export function Portfolio() {
 
       {/* marquee */}
       <div className="abs marquee" role="presentation">
-        <div className="track">
+        <div className="track" ref={trackRef}>
           {MARQUEE.map((item, i) =>
             item === "\u2022" ? <i key={i} /> : <span key={i}>{item}</span>
           )}
