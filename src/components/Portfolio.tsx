@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // slots at the exact Figma positions: [left, top, width, height]
-const CERTS = [58, 216].flatMap((t) =>
+const CERTS = [60, 218].flatMap((t) =>
   [27, 219.5, 412].map((l) => [l, t, 176, 125])
 );
 const CERT_IMAGES = [
@@ -267,15 +267,15 @@ export function Portfolio() {
       <section className="card" style={{ left: 187, top: 451, width: 435, height: 317 }}>
         <Iconify
           className="ic"
-          style={{ left: 24, top: 17, width: 17, height: 17, transform: "rotate(180deg)" }}
+          style={{ left: 24, top: 17, width: 21, height: 21, transform: "rotate(180deg)" }}
           src="https://api.iconify.design/wordpress/caution.svg"
         />
-        <h2 className="t thin" style={{ left: 44, top: 25.5, fontWeight: 400 }}>
+        <h2 className="t" style={{ left: 47, top: 27.5, fontWeight: 400 }}>
           About me
         </h2>
         <div
           className="box about-text"
-          style={{ left: 44, top: 41, width: 366, height: 270 }}
+          style={{ left: 44, top: 43, width: 347, height: 270 }}
         >
           <p>
             I&apos;m an aspiring {"</>"} <strong>Fullstack Developer</strong>{" "}
@@ -288,11 +288,6 @@ export function Portfolio() {
             Always learning and adapting, I strive to turn possibilities into
             practical experiences.
           </p>
-          <p>
-            <strong className="cta">
-              Have an idea? Let&apos;s build something meaningful together.
-            </strong>
-          </p>
         </div>
       </section>
 
@@ -300,7 +295,7 @@ export function Portfolio() {
       <section className="card" style={{ left: 187, top: 776, width: 435, height: 485 }}>
         <Iconify
           className="ic"
-          style={{ left: 38, top: 30, width: 17, height: 17 }}
+          style={{ left: 42, top: 28, width: 21, height: 21 }}
           src="https://api.iconify.design/boxicons/education-filled.svg"
         />
         <h2 className="t" style={{ left: 65, top: 38.5, lineHeight: "25px", fontWeight: 400 }}>
@@ -317,16 +312,16 @@ export function Portfolio() {
       <section className="card" id="certs" style={{ left: 631, top: 451, width: 615, height: 376 }}>
         <Iconify
           className="ic"
-          style={{ left: 27, top: 17, width: 17, height: 17, transform: "rotate(180deg)" }}
+          style={{ left: 24, top: 17, width: 21, height: 21, transform: "rotate(180deg)" }}
           src="https://api.iconify.design/wordpress/caution.svg"
         />
-        <h2 className="t" style={{ left: 47, top: 25.5, fontWeight: 400 }}>
+        <h2 className="t" style={{ left: 47, top: 27.5, fontWeight: 400 }}>
           Certificates
         </h2>
-        <a className="link" href="#" onClick={(e) => e.preventDefault()} style={{ right: 35, top: 28 }}>
+        <a className="link" href="#" onClick={(e) => e.preventDefault()} style={{ right: 35, top: 30 }}>
           All Certifications
         </a>
-        <span className="chev" style={{ left: 583, top: 25 }}>{CHEV}</span>
+        <span className="chev" style={{ left: 583, top: 27 }}>{CHEV}</span>
         {CERTS.map((r, i) => (
           <a key={i} href="#" aria-label={CERT_IMAGES[i][1]} onClick={(e) => e.preventDefault()} {...slot(r)}>
             <img src={CERT_IMAGES[i][0]} alt={CERT_IMAGES[i][1]} />
@@ -338,16 +333,16 @@ export function Portfolio() {
       <section className="card" id="notes" style={{ left: 631, top: 836, width: 615, height: 427 }}>
         <Iconify
           className="ic"
-          style={{ left: 27, top: 17, width: 17, height: 17, transform: "rotate(180deg)" }}
+          style={{ left: 24, top: 17, width: 21, height: 21, transform: "rotate(180deg)" }}
           src="https://api.iconify.design/wordpress/caution.svg"
         />
-        <h2 className="t" style={{ left: 47, top: 25.5, fontWeight: 400 }}>
+        <h2 className="t" style={{ left: 47, top: 27.5, fontWeight: 400 }}>
           Notes &amp; Learnings
         </h2>
-        <a className="link" href="#" onClick={(e) => e.preventDefault()} style={{ right: 35, top: 28 }}>
+        <a className="link" href="#" onClick={(e) => e.preventDefault()} style={{ right: 35, top: 30 }}>
           All Notes &amp; Learnings
         </a>
-        <span className="chev" style={{ left: 583, top: 25 }}>{CHEV}</span>
+        <span className="chev" style={{ left: 583, top: 27 }}>{CHEV}</span>
         {NOTES.map((r, i) => <a key={i} href="#" aria-label={`Note ${i + 1}`} onClick={(e) => e.preventDefault()} {...slot(r)} />)}
       </section>
 

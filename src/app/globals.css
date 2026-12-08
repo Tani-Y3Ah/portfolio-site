@@ -256,12 +256,8 @@ img {
   align-items: center;
   transform: translateY(-50%);
   white-space: nowrap;
-  font-size: 24px;
+  font-size: 25px;
   color: var(--ink);
-}
-.t.thin {
-  font-family: Chathura, sans-serif;
-  font-size: 21px;
 }
 .link {
   position: absolute;
@@ -303,7 +299,7 @@ img {
 .about-text {
   border: 0;
   padding: 0;
-  font-size: 25px;
+  font-size: 27px;
   line-height: 36.5px;
   color: var(--ink);
   overflow-y: auto;
@@ -311,6 +307,10 @@ img {
 }
 .about-text p {
   margin: 0;
+  text-align: justify;
+}
+.about-text p + p {
+  margin-top: 7px;
 }
 .about-text p:last-child {
   margin-bottom: 0;
@@ -325,9 +325,6 @@ img {
 .about-text strong {
   font-family: "Chela One", Chathura, sans-serif;
   font-weight: 400;
-  font-size: 15px;
-}
-.about-text strong.cta {
   font-size: 17px;
 }
 .sub {
