@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // slots at the exact Figma positions: [left, top, width, height]
-const CERTS = [63, 221].flatMap((t) =>
+const CERTS = [58, 216].flatMap((t) =>
   [27, 219.5, 412].map((l) => [l, t, 176, 125])
 );
 const CERT_IMAGES = [
@@ -44,9 +44,8 @@ const CHEV = (
   </svg>
 );
 
-function slot(r: number[], i: number) {
+function slot(r: number[]) {
   return {
-    key: i,
     className: "box",
     style: {
       left: `${r[0]}px`,
@@ -265,25 +264,25 @@ export function Portfolio() {
       </div>
 
       {/* About me (187,451 435x315) */}
-      <section className="card" style={{ left: 187, top: 451, width: 435, height: 315 }}>
+      <section className="card" style={{ left: 187, top: 451, width: 435, height: 317 }}>
         <Iconify
           className="ic"
-          style={{ left: 24, top: 15, width: 17, height: 17, transform: "rotate(180deg)" }}
+          style={{ left: 24, top: 17, width: 17, height: 17, transform: "rotate(180deg)" }}
           src="https://api.iconify.design/wordpress/caution.svg"
         />
-        <h2 className="t" style={{ left: 44, top: 23.5, fontWeight: 400 }}>
+        <h2 className="t thin" style={{ left: 44, top: 25.5, fontWeight: 400 }}>
           About me
         </h2>
         <div
           className="box about-text"
-          style={{ left: 24, top: 45, width: 384, height: 262 }}
+          style={{ left: 44, top: 41, width: 366, height: 270 }}
         >
           <p>
-            I&apos;m an aspiring <strong>IT professional</strong> passionate
-            about turning ideas into digital solutions. I explore web and app
-            development, leveraging AI tools like <strong>Claude</strong>,{" "}
-            <strong>Gemini</strong>, and <strong>ChatGPT</strong> to build,
-            experiment, and innovate.
+            I&apos;m an aspiring {"</>"} <strong>Fullstack Developer</strong>{" "}
+            passionate about turning ideas into digital solutions. I explore web
+            and app development, leveraging AI tools like{" "}
+            <strong>Claude</strong>, <strong>Gemini</strong>, and{" "}
+            <strong>ChatGPT</strong> to build, experiment, and innovate.
           </p>
           <p>
             Always learning and adapting, I strive to turn possibilities into
@@ -329,7 +328,7 @@ export function Portfolio() {
         </a>
         <span className="chev" style={{ left: 583, top: 25 }}>{CHEV}</span>
         {CERTS.map((r, i) => (
-          <a href="#" aria-label={CERT_IMAGES[i][1]} onClick={(e) => e.preventDefault()} {...slot(r, i)}>
+          <a key={i} href="#" aria-label={CERT_IMAGES[i][1]} onClick={(e) => e.preventDefault()} {...slot(r)}>
             <img src={CERT_IMAGES[i][0]} alt={CERT_IMAGES[i][1]} />
           </a>
         ))}
@@ -349,7 +348,7 @@ export function Portfolio() {
           All Notes &amp; Learnings
         </a>
         <span className="chev" style={{ left: 583, top: 25 }}>{CHEV}</span>
-        {NOTES.map((r, i) => <a href="#" aria-label={`Note ${i + 1}`} onClick={(e) => e.preventDefault()} {...slot(r, i)} />)}
+        {NOTES.map((r, i) => <a key={i} href="#" aria-label={`Note ${i + 1}`} onClick={(e) => e.preventDefault()} {...slot(r)} />)}
       </section>
 
       {/* Projects (187,1270 1059x560) */}
@@ -361,7 +360,7 @@ export function Portfolio() {
           All projects
         </a>
         <span className="chev" style={{ left: 1014, top: 27 }}>{CHEV}</span>
-        {PROJECTS.map((r, i) => <a href="#" aria-label={`Project ${i + 1}`} onClick={(e) => e.preventDefault()} {...slot(r, i)} />)}
+        {PROJECTS.map((r, i) => <a key={i} href="#" aria-label={`Project ${i + 1}`} onClick={(e) => e.preventDefault()} {...slot(r)} />)}
       </section>
 
       {/* Skills (187,1839 1059x260) */}
@@ -373,7 +372,7 @@ export function Portfolio() {
           View All
         </a>
         <span className="chev" style={{ left: 1014, top: 21 }}>{CHEV}</span>
-        {SKILLS.map((r, i) => <div {...slot(r, i)} />)}
+        {SKILLS.map((r, i) => <div key={i} {...slot(r)} />)}
       </section>
 
       {/* Github Activity (187,2114 1059x189) */}

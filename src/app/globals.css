@@ -9,6 +9,7 @@
   --pilltext: #fff;
   --imgf: none;
   --dlf: invert(1);
+  --icgray: invert(0.55);
 }
 :root[data-theme="dark"] {
   --bg: #111;
@@ -20,6 +21,7 @@
   --pilltext: #111;
   --imgf: invert(1);
   --dlf: none;
+  --icgray: invert(1) brightness(0.75);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -32,6 +34,7 @@
     --pilltext: #111;
     --imgf: invert(1);
     --dlf: none;
+    --icgray: invert(1) brightness(0.75);
   }
 }
 * {
@@ -74,6 +77,9 @@ img {
 .ic {
   position: absolute;
   filter: var(--imgf);
+}
+.ic.gray {
+  filter: var(--icgray);
 }
 
 /* HEADER: 70px, grid 250 690 90 90 90 90, 40px side padding */
@@ -253,6 +259,10 @@ img {
   font-size: 24px;
   color: var(--ink);
 }
+.t.thin {
+  font-family: Chathura, sans-serif;
+  font-size: 21px;
+}
 .link {
   position: absolute;
   display: flex;
@@ -292,15 +302,15 @@ img {
 }
 .about-text {
   border: 0;
-  padding: 6px 10px;
-  font-size: 24px;
-  line-height: 1.08;
+  padding: 0;
+  font-size: 25px;
+  line-height: 36.5px;
   color: var(--ink);
   overflow-y: auto;
   scrollbar-width: thin;
 }
 .about-text p {
-  margin: 0 0 8px;
+  margin: 0;
 }
 .about-text p:last-child {
   margin-bottom: 0;
@@ -315,10 +325,10 @@ img {
 .about-text strong {
   font-family: "Chela One", Chathura, sans-serif;
   font-weight: 400;
-  font-size: 19px;
+  font-size: 20px;
 }
 .about-text strong.cta {
-  font-size: 24px;
+  font-size: 17px;
 }
 .sub {
   position: absolute;
